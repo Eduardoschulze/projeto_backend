@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Document</title>
+    <style>
+     table{border-collapse:collapse ;margin-bottom: 30px;}
+     th, td {border: 1px solid #ccc; padding: 8px; text-align: left ;}
+     th{background: #f0f0f0;}
+
+    </style>
+</head>
+<body>
+    <h1>TREINADOR</h1>
+    <table id="tabela-TREINADOR">
+        <thead><tr>
+            <th>Cref</th>
+            <th>Nome</th>
+            <th>Especialidade</th>
+            <th>Telefone</th>
+            </tr></thead>
+        <tbody></tbody>
+    </table>
+    <h1>AGENDAMENTO</h1>
+    <table id="tabela-AGENDAMENTO">
+        <thead><tr>
+            <th>CPF_cliente</th>
+            <th>ID_aula</th>
+            <th>Data_agendamento</th>
+            <th>Status</th>
+            </tr></thead>
+        <tbody></tbody>
+        </table>
+
+    <h1>PAGAMENTO</h1>
+    <table id="tabela-PAGAMENTO">
+        <thead><tr>
+            <th>ID_matricula</th>
+            <th>Data_pagamento</th>
+            <th>Valor_pago</th>
+            <th>Forma_pagamento</th>
+            <th>Número_fatura</th>
+            </tr></thead>
+        <tbody></tbody>
+        </table>
+
+    <h1>MATRÍCULA</h1>
+    <table id="tabela-MATRICULA">
+        <thead><tr>
+            <th>CPF_cliente</th>
+            <th>Nome_plano</th>
+            <th>Data_incio</th>
+            <th>Data_fim</th>
+            <th>Status</th>
+            </tr></thead>
+        <tbody></tbody>
+        </table>
+
+    <h1>MANUTENÇÃO</h1>
+    <table id="tabela-MANUTENCAO">
+        <thead><tr>
+            <th>Codigo_patrimonio_equipamento</th>
+            <th>Dat</th>
+            <th>Tipo</th>
+            <th>Responsavel</th>
+            <th>Status</th>
+            </tr></thead>
+        <tbody></tbody>
+        </table>
+
+    <h1>REGISTRO DE ACESSO</h1>
+    <table id="tabela-REGISTRO_ACESSO">
+        <thead><tr>
+            <th>CPF_cliente</th>
+            <th>Data entrada</th>
+            <th>Data saida</th>
+            <th>Autorizado</th>
+            </tr></thead>
+        <tbody></tbody>
+        </table>
+
+    <h1>EXECICIO</h1>
+    <table id="tabela-EXERCICIO">
+        <thead><tr>
+            <th>Nome do Exercicio</th>
+            <th>Grupo muscular</th>
+            </tr></thead>
+        <tbody></tbody>
+        </table>
+
+    <h1>ROTINA</h1>
+    <table id="tabela-ROTINA">
+        <thead><tr>
+            <th>CPF_cliente</th>
+            <th>CREF_Treinador</th>
+            <th>Data de criação</th>
+            <th>Objetivo</th>
+            </tr></thead>
+        <tbody></tbody>
+        </table>
+
+    <h1>AULA</h1>
+    <table id="tabela-AULA">
+        <thead><tr>
+            <th>CREF_Treinador</th>
+            <th>Modalidade</th>
+            <th>Dia de semana</th>
+            <th>Hora do inicio</th>
+            <th>Capacidade maxima</th>
+            </tr></thead>
+        <tbody></tbody>
+        </table>
+
+    <h1>MEMBRESIA</h1>
+    <table id="tabela-MEMBRESIA">
+        <thead><tr>
+            <th>Nome do plano</th>
+            <th>Duração</th>
+            <th>Valor</th>
+            </tr></thead>
+        <tbody></tbody>
+        </table>
+
+    <h1>EQUIPAMENTO</h1>
+    <table id="tabela-EQUIPAMENTO">
+        <thead><tr>
+            <th>Codigo do Patrimonio</th>
+            <th>Nome</th>
+            <th>Categoria</th>
+            <th>Data de Aquisição</th>
+            <th>Status</th>
+            </tr></thead>
+        <tbody></tbody>
+        </table>
+
+    <h1>CLIENTE</h1>
+    <table id="tabela-CLIENTE">
+        <thead><tr>
+            <th>CPF</th>
+            <th>Nome</th>
+            <th>Data de Nascimento</th>
+            <th>Telefone</th>
+            <th>Email</th>
+            <th>Data de Cdastro</th>
+            </tr></thead>
+        <tbody></tbody>
+        </table>
+
+    </table>
+    <script>
+        const API_URL = "http://127.0.0.1:8000"
+
+        async function carregarTREINADOR() {
+           const resposta = await fetch(`${API_URL}/Treinadores`)
+           const dados = await resposta.json();
+
+           const corpo = document.querySelector("#tabela-TREINADOR tbody");
+
+           corpo.innerHTML = "";
+
+            
+
+           for (let i  = 0; i < dados.length; i++) {
+            const treinador = dados[i];
+            
+           
+             
+
+              corpo.insertAdjacentHTML("beforeend",
+               `<tr>
+                <td>${treinador.cref}</td>
+                <td>${treinador.nome}</td>
+                <td>${treinador.especialidade}</td>
+                <td>${treinador.telefone}</td>
+                </tr>` );
+           
+
+             }
+
+            }
+        
+        carregarTREINADOR()
+    </script>
+</body>
+</html>
